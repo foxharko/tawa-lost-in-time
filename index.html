@@ -12,7 +12,7 @@ body{margin:0;background:#041e21;color:#fff5da;font:16px/1.5 system-ui,sans-seri
 aside{background:#ffe4ac;color:#342611;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 5%;font-size:14px;font-weight:500}
 aside b{font-size:11px;letter-spacing:2px;background:#422e1b;color:#ffe5af;padding:3px 9px;border-radius:5px}
 main{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:max(52vw,calc(100svh - 45px));padding:5vw 8vw 12vw}
-main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#041e21 0%,transparent 26%),linear-gradient(90deg,#00191ce0,#00191caa 31%,transparent 60%),var(--art) 83% 30%/cover}
+.scene{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#041e21 0%,transparent 26%),linear-gradient(90deg,#00191ce0,#00191caa 31%,transparent 60%),var(--art) 83% 30%/cover}
 header{max-width:39vw}
 small{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:clamp(11px,1vw,15px);font-weight:700;letter-spacing:.19em;color:#ffca75}
 svg{width:1.5em;height:1.5em;flex:none}
@@ -31,13 +31,13 @@ dd{margin:4px 0 0;font-weight:650;font-size:clamp(15px,1.23vw,22px)}
 @media(max-width:760px),(max-width:1100px) and (orientation:portrait){
 aside{font-size:12px;gap:9px;padding:10px 4%;line-height:1.4}
 main{padding:60vw 6% 0;min-height:0}
-main:before{height:82vw;background:linear-gradient(0deg,#041e21,transparent 40%),var(--art) right top/cover}
+.scene{height:82vw;background:linear-gradient(0deg,#041e21,transparent 40%),var(--art) right top/cover}
 header{max-width:none}h1{font-size:clamp(84px,21vw,120px)}p{margin-bottom:0}nav{margin:22px 0 30px}
 dl{position:static;grid-template-columns:1fr 1fr;gap:18px 8px;padding:22px 0 32px}
 a{flex:auto}small{text-shadow:0 1px 4px black}
 }
 main{min-height:0;padding-bottom:0}
-main:before{height:60vw;background-position:center top}
+.scene{height:60vw;background-position:center top}
 section{width:min(44vw,720px);margin:24px 0 36px}
 .screen{position:relative;border-radius:15px;overflow:hidden;box-shadow:0 8px 28px #00131580;border:1px solid #ffda9066;background:#001416}
 video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
@@ -67,13 +67,39 @@ nav{margin-top:16px}nav a,nav a:first-child{background:none;border:0;color:#ffcf
 nav a:hover{text-decoration:underline;color:#fff}
 dl{position:static}
 @media(max-width:760px),(max-width:1100px) and (orientation:portrait){
-main:before{height:82vw;background-position:right top}
+.scene{height:82vw;background-position:right top}
 section{width:100%}
 
 }
+
+.back{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.scene{position:sticky;top:0;height:100vh;height:100svh;background-position:78% center;background-size:cover}
+dl{background:#031d21de;padding:24px;border-radius:15px 15px 0 0}
+.feed{padding:clamp(38px,5vw,88px) 8%;border-top:1px solid #ffdd941f}
+#reviews,#updates{background:#08272a}
+.feed h2{font:700 clamp(28px,3vw,52px)/1.2 Georgia,serif;margin:0 0 12px}
+.feed p{font-size:16px;max-width:none;margin:10px 0;color:#daebe6}
+.feed>p{color:#a8c6c1;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.feed article{padding:22px;background:#103538;border:1px solid #ffffff14;border-radius:14px;display:flex;flex-direction:column}
+.feed a{background:none;box-shadow:none;border:none;padding:6px 0;color:#ffd18b;align-self:flex-start;font-size:14px;margin-top:auto}
+.feed a:hover{text-decoration:underline}
+.feed b,.feed time{color:#86e6ba;font-size:14px}
+.feed .bad{color:#ffa596}
+.feed h3{margin:8px 0 0;font-size:20px}
+.feed time{color:#ebbf80}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:1050px){.entries{grid-template-columns:1fr}.feed{padding-inline:5%}}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){
+.scene{background:linear-gradient(0deg,#041e21 0%,#041e21ee max(0px,100% - 78vw),transparent max(0px,100% - 44vw)),var(--art) right top/auto 82vw no-repeat}
+main:after{content:"";position:absolute;inset:56vw 0 0;background:linear-gradient(transparent,#041e21b8 20vw);z-index:-1}
+.cards{grid-template-columns:1fr}
+dl{padding:20px 4px}
+.feed article{padding:18px}
+}
 </style>
 <aside><b>ТЕСТ</b> Ця тестова сторінка не пов’язана з розробником гри. Її створено за допомогою ChatGPT.</aside>
-<main>
+<main><div class="back"><div class="scene"></div></div>
 <header>
 <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5M6 18l4-8 8-4-4 8z" stroke-width="1.6"/></svg>Ранній доступ</small>
 <h1>TAWA <span>Lost in Time</span></h1>
@@ -131,5 +157,5 @@ document.querySelector('.rail').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].incl
 <div><dt>Режим</dt><dd>Одиночна гра</dd></div>
 <div><dt>Ціна</dt><dd>Безкоштовно</dd></div>
 </dl>
-</main>
+</main><section style="width:auto;margin:0" class="feed" id="reviews"><h2>Відгуки гравців</h2><p>Вибрані відгуки про ранній доступ зі Steam. Короткий переказ українською.</p><div class="cards"><article><b>↑ Рекомендує</b><p>Особливо сподобалася жива екосистема. Цікаво спостерігати за хижаками й бачити світ із незвичного ракурсу.</p><a href="https://steamcommunity.com/profiles/76561199111480785/recommended/3799840/">fatymazali · Steam ↗</a></article><article><b class="bad">↓ Не рекомендує</b><p>Персонаж провалювався під землю, іноді злітав у повітря, а гра вилітала. На карті було важко зрозуміти своє місцеположення.</p><a href="https://steamcommunity.com/id/Mand1133/recommended/3799840/">Mand1133 · Steam ↗</a></article><article><b>↑ Рекомендує</b><p>Атмосфера гри спонукає досліджувати світ. Хочеться рухатися далі з цікавості, навіть коли цього не вимагає завдання.</p><a href="https://steamcommunity.com/id/JustinBieberMusicFan/recommended/3799840/">Justin Bieber music fan · Steam ↗</a></article><article><b class="bad">↓ Не рекомендує</b><p>Помилки в грі ще можна пробачити, але автора відгуку розчарувало те, що частина графіки, на його думку, створена за допомогою ШІ.</p><a href="https://steamcommunity.com/id/soursauceee_games/recommended/3799840/">soursauceee.gaming · Steam ↗</a></article></div></section><section style="width:auto;margin:0" class="feed" id="news"><h2>Новини розробника</h2><p>Зі щоденника DrexTheDrake у Steam</p><div class="entries"><article><time>23.11.2026</time><h3>Перемикання між героями</h3><p>Розробник додає в кампанію можливість перемикатися між Наєю та Тавою клавішею Tab. Коли гравець керує Тавою, Ная може слідувати за ним і допомагати в бою.</p><a href="https://store.steampowered.com/news/app/3799840/view/688648770285472214">Читати у Steam ↗</a></article><article><time>22.11.2026</time><h3>Динозаври та рухи Наї</h3><p>Динозаври отримали детальніші текстури й різні забарвлення залежно від місцевості. Розробник також працює над природнішими рухами Наї.</p><a href="https://store.steampowered.com/news/app/3799840/view/688648770285471841">Читати у Steam ↗</a></article><article><time>21.11.2026</time><h3>Перехід до 2.5D</h3><p>Камера тепер стежить за героями збоку. У щоденнику розробник пояснює, як новий ракурс впливає на проходження рівнів.</p><a href="https://store.steampowered.com/news/app/3799840/view/688648770285471717">Читати у Steam ↗</a></article></div></section><section style="width:auto;margin:0" class="feed" id="updates"><h2>Оновлення гри</h2><p>Що змінилося за повідомленнями розробника у Steam</p><div class="cards"><article><time>06.12.2026</time><h3>Більші локації та новий вступ</h3><p>На рівнях стало більше простору для дослідження. Розробник змінив стежки й межі локацій, додав ілюстровані книги та вступ до історії.</p><a href="https://store.steampowered.com/news/app/3799840/view/688650038741567160">Читати у Steam ↗</a></article><article><time>16.08.2026</time><h3>Збереження та предмети</h3><p>Розробник поліпшив систему збереження, оновив здобич і предмети, виправив помилки інтерфейсу та вніс зміни в рівні.</p><a href="https://store.steampowered.com/news/app/3799840/view/699898886413618029">Читати у Steam ↗</a></article></div></section>
 </html>
